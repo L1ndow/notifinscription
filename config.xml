@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<module>
+	<name>notifinscription</name>
+	<displayName><![CDATA[Notification d\'inscription par mail]]></displayName>
+	<version><![CDATA[1.0.0]]></version>
+	<description><![CDATA[Simple module de notification des inscriptions par mail]]></description>
+	<author><![CDATA[Prestakira]]></author>
+	<tab><![CDATA[front_office_features]]></tab>
+	<is_configurable>1</is_configurable>
+	<need_instance>1</need_instance>
+</module>
