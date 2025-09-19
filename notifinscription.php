@@ -30,7 +30,6 @@ if (!defined('_PS_VERSION_')) {
 
 class Notifinscription extends Module
 {
-    protected $config_form = false;
 
     public function __construct()
     {
@@ -59,39 +58,15 @@ class Notifinscription extends Module
      */
     public function install()
     {
-        Configuration::updateValue('NOTIFINSCRIPTION_LIVE_MODE', false);
-
         return parent::install() &&
-            $this->registerHook('header') &&
-            $this->registerHook('displayBackOfficeHeader') && 
             $this->registerHook('actionCustomerAccountAdd');
     }
 
     public function uninstall()
     {
-        Configuration::deleteByName('NOTIFINSCRIPTION_LIVE_MODE');
-
         return parent::uninstall();
     }
 
-    public function getContent()
-    {
-        $this->_html = '<h2>'.$this->displayName.'</h2>';
-        $this->_displayForm();
-
-        return $this->_html;
-    }
-
-    private function _displayForm()
-    {
-        global $cookie;
-        /* Language */
-        $defaultLanguage = (int)(Configuration::get('PS_LANG_DEFAULT'));
-        $languages = Language::getLanguages(false);
-        $divLangName = 'text¤title';
-
-        $this->_html .= '';
-    }
 
     public function hookActionCustomerAccountAdd($params) {
         $customer = $params['newCustomer'];
